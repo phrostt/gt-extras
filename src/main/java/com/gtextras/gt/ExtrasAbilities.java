@@ -12,6 +12,7 @@ public final class ExtrasAbilities {
     public static final PartAbility BLOOD_OUTPUT = new PartAbility("gtextras_blood_output");
     public static final PartAbility WILL_INPUT = new PartAbility("gtextras_will_input");
     public static final PartAbility WILL_OUTPUT = new PartAbility("gtextras_will_output");
+    public static final PartAbility ORB_HOLDER = new PartAbility("gtextras_orb_holder");
 
     private ExtrasAbilities() {}
 }

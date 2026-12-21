@@ -26,6 +26,11 @@ public class BloodContainer extends AmountContainer implements com.gtextras.gt.t
         return HatchConfig.storage("blood", tier);
     }
 
+    protected BloodContainer(MetaMachine machine, IO io, int tier, int capacity, int transfer) {
+        super(machine, io, ExtrasCapabilities.BLOOD, capacity, transfer, INTERVAL, "gtextras_blood");
+        configureCost("blood", tier);
+    }
+
     public BloodContainer(MetaMachine machine, IO io, int tier) {
         super(machine, io, ExtrasCapabilities.BLOOD, capacityFor(tier), transferFor(tier), INTERVAL,
                 "gtextras_blood");

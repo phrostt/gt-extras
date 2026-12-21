@@ -29,6 +29,13 @@ public final class CardSize {
 
     public static void reset() {
         EXTRA.clear();
+        ROW.clear();
+    }
+
+    private static final Map<String, Boolean> ROW = new ConcurrentHashMap<>();
+
+    public static boolean hasRow(ResourceLocation category) {
+        return category != null && Boolean.TRUE.equals(ROW.get(category.toString()));
     }
 
     private static String version() {
@@ -109,8 +116,12 @@ public final class CardSize {
 
     private static int measure(GTRecipeType type, RecipeManager manager) {
         CoilConfig config = CoilConfig.get();
+        int stageLines = 0;
+        for (GTRecipe recipe : manager.getAllRecipesFor(type)) {
+            stageLines = Math.max(stageLines, StageDisplay.linesFor(recipe));
+        }
         if (!config.enabled) {
-            return 0;
+            return stageLines * 10;
         }
         int maxLines = 0;
         int maxBadges = 0;
@@ -126,7 +137,10 @@ public final class CardSize {
             if (info != null && info.hasCoil() && config.showText && !nativeCoil) {
                 lines += 2;
             }
-            if (info != null && !nativeCoil) {
+            if (info != null) {
+                icon = true;
+            }
+            if (!icon && ExtraBadges.circuitOf(config, recipe) != null) {
                 icon = true;
             }
             maxLines = Math.max(maxLines, Math.min(lines, ExtraBadges.MAX_TEXT_LINES));
@@ -135,6 +149,7 @@ public final class CardSize {
         } finally {
             ExtraBadges.restoreText(savedText);
         }
-        return CoilInfo.extraHeight(maxLines, maxBadges, icon);
+        ROW.put(type.registryName.toString(), icon);
+        return CoilInfo.extraHeight(maxLines, maxBadges, icon) + stageLines * 10;
     }
 }

@@ -28,7 +28,6 @@ public final class ExtraBadges {
     private static final int IN_COLOR = 0xFFFF8080;
     private static final int OUT_COLOR = 0xFF80FF80;
     private static final int NEUTRAL_COLOR = 0xFFFFFFFF;
-
     public record Badge(ItemStack icon, List<Component> tooltip, String text, int color) {}
 
     public record TextLine(String text, int color, boolean flush) {
@@ -156,6 +155,23 @@ public final class ExtraBadges {
 
     public static boolean isInput(Badge badge) {
         return badge.color() == IN_COLOR;
+    }
+
+    public static Badge circuitOf(CoilConfig config, Object recipe) {
+        if (!CircuitBadge.active(config) || !(recipe instanceof com.gregtechceu.gtceu.api.recipe.GTRecipe gt)
+                || !ModList.get().isLoaded("gtceu")) {
+            return null;
+        }
+        ItemStack circuit = CircuitBadge.find(gt);
+        if (circuit.isEmpty()) {
+            return null;
+        }
+        int configuration = com.gregtechceu.gtceu.common.item.IntCircuitBehaviour.getCircuitConfiguration(circuit);
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable("gtextras.tooltip.badge.circuit").withStyle(ChatFormatting.GOLD));
+        lines.add(Component.translatable("gtextras.tooltip.badge.circuit_config", configuration)
+                .withStyle(ChatFormatting.GRAY));
+        return new Badge(circuit, lines, "", NEUTRAL_COLOR);
     }
 
     public static int cellX(CoilInfo.Layout layout, int index) {

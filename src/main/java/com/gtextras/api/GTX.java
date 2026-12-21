@@ -29,6 +29,7 @@ public final class GTX {
 
     public static final PartAbility WILL_INPUT = ExtrasAbilities.WILL_INPUT;
     public static final PartAbility WILL_OUTPUT = ExtrasAbilities.WILL_OUTPUT;
+    public static final PartAbility ORB_HOLDER = ExtrasAbilities.ORB_HOLDER;
 
     public static final PartAbility MANA_INPUT = ExtrasAbilities.MANA_INPUT;
     public static final PartAbility MANA_OUTPUT = ExtrasAbilities.MANA_OUTPUT;

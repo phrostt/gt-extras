@@ -8,12 +8,16 @@
     "RecipeStartDamageMixin",
     "WaitingStatusMixin",
     "ConverterOutputSideMixin",
-    "ConverterPipePushMixin"
+    "ConverterPipePushMixin",
+    "StageRecipeLogicMixin",
+    "StageRecipeJsMixin"
   ],
   "client": [
     "CoilRecipeSizeMixin",
     "GtRecipeWidgetMixin",
+    "GtRecipeTypeUiMixin",
     "LdlibJeiTooltipMixin",
+    "LdlibSlotRendererMixin",
     "CoilJeiSlotMixin",
     "EmiLookupMixin"
   ],

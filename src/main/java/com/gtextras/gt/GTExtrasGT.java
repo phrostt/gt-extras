@@ -76,7 +76,10 @@ public final class GTExtrasGT {
         REGISTRATE.creativeModeTab(com.gregtechceu.gtceu.common.data.GTCreativeModeTabs.MACHINE);
         if (botania) ExtrasMachines.initMana();
         if (ars) ExtrasMachines.initSource();
-        if (blood) ExtrasMachines.initBlood();
+        if (blood) {
+            ExtrasMachines.initBlood();
+            ExtrasMachines.initOrbHolder();
+        }
         if (blood) ExtrasMachines.initWill();
         ExtrasMachines.initCleanroom();
         com.gtextras.gt.bridge.BridgeMachines.init();

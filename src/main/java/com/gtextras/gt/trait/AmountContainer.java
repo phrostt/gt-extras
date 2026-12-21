@@ -357,12 +357,51 @@ public abstract class AmountContainer extends NotifiableRecipeHandlerTrait<Integ
         }
 
         long remaining = wanted - moved;
+        if (remaining > 0 && io == IO.IN) {
+            remaining -= drawFromFluidHatches(remaining, simulate);
+        }
         if (remaining <= 0) return null;
         if (machine.getLevel() != null) demandUntil = machine.getLevel().getGameTime() + 40;
         reportShortfall(recipe, io, wanted, io == IO.IN ? stored : capacity - stored);
         List<Integer> result = new ArrayList<>(1);
         result.add((int) Math.min(remaining, Integer.MAX_VALUE));
         return result;
+    }
+
+    private long drawFromFluidHatches(long wanted, boolean simulate) {
+        var controller = formedController();
+        if (controller == null) return 0;
+        List<ExtrasFluids.Entry> entries = fluidList();
+        if (entries.isEmpty()) return 0;
+        List<com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank> tanks = new ArrayList<>();
+        for (var part : controller.getParts()) {
+            if (!(part instanceof MetaMachine meta)) continue;
+            for (var trait : meta.getTraits()) {
+                if (trait instanceof com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank tank
+                        && tank.getHandlerIO() == IO.IN && !tanks.contains(tank)) {
+                    tanks.add(tank);
+                }
+            }
+        }
+        if (tanks.isEmpty()) return 0;
+        long got = 0;
+        for (ExtrasFluids.Entry entry : entries) {
+            if (got >= wanted) break;
+            if (entry.ratio() <= 0) continue;
+            for (var tank : tanks) {
+                if (got >= wanted) break;
+                long needUnits = wanted - got;
+                int needFluid = (int) Math.min(Integer.MAX_VALUE, Math.ceil(needUnits / entry.ratio()));
+                net.minecraftforge.fluids.FluidStack probe = new net.minecraftforge.fluids.FluidStack(entry.fluid(), needFluid);
+                net.minecraftforge.fluids.FluidStack drained = tank.drainInternal(probe,
+                        simulate ? net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE
+                                : net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+                if (drained != null && !drained.isEmpty()) {
+                    got += (long) Math.floor(drained.getAmount() * entry.ratio());
+                }
+            }
+        }
+        return Math.min(got, wanted);
     }
 
     private void reportShortfall(GTRecipe recipe, IO io, long wanted, long available) {

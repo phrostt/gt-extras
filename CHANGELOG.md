@@ -1,5 +1,165 @@
 # Changelog
 
+## 0.56
+
+### Added
+* **Fluid hatch fallback for every resource hatch.** Mana, Source, Blood and Will input hatches (and the Orb Holder Hatch) now draw from the multiblock's regular fluid input hatches when their own buffer is short. Fluids on the matching list in `gtextras-fluids.toml` (for example `gtceu:mana_essence` for `GTX.MANA`) are drained at the list's ratio, so Mana Essence in a normal fluid hatch now fires recipes such as the Orechid Grove. The resource hatch is still needed in the pattern.
+
+### Changed
+* Version moved to 0.56. Versions 0.47 to 0.55 are consolidated here: the Blood Orb Holder (see 0.55) and its KubeJS `blood_orb` item type.
+
+## 0.55
+
+### Added
+* **Orb Holder Hatch** (`orb_holder_hatch_lv` to `_uv`, `GTX.ORB_HOLDER`): holds one bound Blood Magic Blood Orb, fills like a Blood Input Hatch and adds Life Essence to the orb owner's soul network up to the orb's capacity. New `orb` rates in `gtextras-hatches.toml`.
+* **`blood_orb` KubeJS item type** with `.tier()`, `.capacity()` and `.fillRate()`.
+
+## 0.46
+
+### Fixed
+* **Recipe slot tooltips in JEI on newer JEI builds.** LDLib's slot renderer in GregTech recipe screens returns an empty list from its plain `getTooltip(ingredient, flag)` method and only fills the tooltip through the builder variant. Newer JEI versions can ask for the tooltip through the plain or the player-aware variants, which left every slot without a tooltip. A new mixin, `LdlibSlotRendererMixin`, makes the plain variant return the slot's full tooltip text, so the tooltip appears whichever way JEI asks. The existing `LdlibJeiTooltipMixin` stays as it was. The mixin is optional (`require = 0`), so it does nothing if LDLib's renderer changes.
+
+### Changed
+* Version moved to 0.46.
+
+## 0.45
+
+### Added
+* **A stage can pay several items and fluids.** The success and fail arguments of `.stage(...)` now also take a list, for example `.stage(100, ['2x alltheores:lead_plate', 'minecraft:water 500'], false, null)`. Every entry in the list is paid out together (each is added to the recipe's outputs for JEI and the room check as well). A single string or `null` still works as before. Note that the machine's output limits apply, for example the chemical reactor takes 2 item outputs.
+* The stage line in JEI shows the first item and `+N` for the rest.
+
+### Changed
+* Version moved to 0.45.
+
+## 0.44
+
+### Changed
+* **Stage item syntax follows KubeJS.** An item is `'2x gtceu:lead_plate'` or just `'gtceu:lead_plate'` (count omitted means 1). A fluid is the id followed by an amount, `'minecraft:water 1000'`; the amount cannot be omitted, and the number after the id is what marks it as a fluid. The `fluid:` prefix from 0.41 to 0.43 is gone.
+* Version moved to 0.44.
+
+## 0.43
+
+### Changed
+* **Stage item strings accept the amount before or after the id.** `'1x gtceu:lead_plate'` and `'gtceu:lead_plate 1'` now both work (fluids too: `'fluid:minecraft:water 1000'` or `'fluid:1000x minecraft:water'`). Before, only the second form was read correctly.
+* Version moved to 0.43.
+
+## 0.42
+
+### Fixed
+* **"Format error" on the stage lines in JEI.** The stage text contained a bare `%`, which GregTech's label formatter reads as a format code. The percent sign is now escaped, and a stage with no item reads `1: 75% retry` instead of showing a dash.
+
+### Changed
+* Version moved to 0.42.
+
+## 0.41
+
+### Added
+* **Staged recipes: `.stage(chance, successItem, repeat, failItem)`.** A new method on every GregTech KubeJS recipe, for any machine. Call it once per stage; stages run in the order written. The recipe's duration and EUt are the cost of one attempt at a stage, and the recipe's inputs are taken once, when the recipe starts.
+  * `chance` is a percent from 0 to 100. 100 is guaranteed.
+  * `successItem` is paid out when the roll succeeds, then the recipe moves to the next stage; after the last stage the recipe is done. Use `null` for nothing. An item is `'modid:item count'`; a fluid is `'fluid:modid:fluid amount'`.
+  * `repeat` true: a failed roll pays nothing and the same stage is tried again. false: a failed roll ends the recipe and pays `failItem` (or nothing for `null`).
+  * One roll per stage per batch, shared by all parallel copies, so parallels always stay on the same stage and the payout is multiplied by the parallel count.
+  * Stage progress is saved with the machine, so a recipe resumes on the same stage after a world reload, and it pauses and resumes with power like any recipe.
+  * Stage items are the recipe's only outputs. They are also added as chanced outputs (cumulative chance of ever receiving that item) so JEI shows the percentages and the machine will not start without room for them. GregTech's own output roll is skipped for staged recipes.
+* **Stage list in JEI.** Each stage is listed under the recipe text as `1: 75% lead plate r` (an `r` marks repeat on fail). The card grows by one line per stage.
+* **Stage readout on the machine.** The recipe progress line shows `Stage 2/5`.
+* **Test scripts** with a 5 stage chemical reactor recipe (water and lead ingot in, lead plate out on stage 5) and examples of guaranteed, repeating and risky stages.
+
+### Changed
+* Version moved to 0.41.
+
+### Known gaps
+* Untested in game. The Stage readout is the machine progress line; The One Probe is not wired separately.
+* If the output is full when a stage pays out, that stage's item is lost; room is only checked when the recipe starts.
+
+## 0.40
+
+### Changed
+* **Version moved to 0.40.**
+* **Removed the per-category diagnostic log line** added in 0.38 ("native widgets added by GregTech..."). Nothing is written to the log for the icon row any more, apart from a warning if moving the native coil slot throws an error.
+
+## 0.38
+
+### Fixed
+* **Native coil icon is now moved at the moment GregTech adds it.** Earlier versions searched the recipe widget afterwards for GregTech's coil slot and never matched it. The mod now hooks GregTech's own step that adds the category's extra widgets (`appendJEIUI`), takes the slots that step added, and moves the coil one into the coil box straight away, with its frame behind it. If the mod draws its own coil icon for the recipe, GregTech's is hidden instead. Slots GregTech did not add in that step are never touched.
+
+### Added
+* **Log line per category.** The first time a category with the icon row is built, the log shows how many widgets GregTech added and whether a coil slot was found (`native widgets added by GregTech: N, slots: N, coil slot: true/false`), so a failure can be diagnosed from `latest.log`.
+
+## 0.37
+
+### Fixed
+* **The real cause of the Electric Blast Furnace coil icon not moving.** GregTech's slot widget defaults its ingredient role to render-only, never to none. The check added in 0.34 required no role at all, so it could never match GregTech's coil slot, and every version since then silently skipped it. The coil slot is now matched when it holds a coil block, or when its role is render-only (or unset) and it sits in the lower right of the card. Slots with an input, output or catalyst role, and slots named item, fluid or research, are still never touched.
+
+## 0.36
+
+### Fixed
+* **Electric Blast Furnace coil icon is now found.** GregTech builds a card's slots inside a nested child group of the recipe widget, and 0.30 to 0.35 only searched the top level, so GregTech's coil slot was never seen. The search now goes through nested groups and works out the slot's position inside its own group. The coil slot is moved into the coil box and its frame is added in the same group, directly behind it, so the frame no longer covers the icon.
+
+## 0.35
+
+### Fixed
+* **Electric Blast Furnace coil icon moves into the coil box regardless of where GregTech put it.** 0.30 to 0.34 only looked for GregTech slots that overlapped the icon row, but GregTech's coil slot sits just above it, so it was never found. The mod now finds the coil slot by what it is (a GregTech slot with no ingredient role that holds a coil block, or failing that one in the lower right of the card), takes it out of GregTech's position and puts it, framed, in the coil box. Item input, fluid input and research slots are still never touched.
+
+## 0.34
+
+### Fixed
+* **Electric Blast Furnace coil icon now actually moves into the row.** GregTech's native coil slot is GregTech's own slot widget subclass, which the 0.30 to 0.33 filter did not match, so the coil icon stayed above the voltage badge. The mod now recognises it as a GregTech slot with no ingredient role (item input, fluid input and research slots always have one), and moves it into the coil box with a frame.
+
+## 0.33
+
+### Changed
+* **Voltage box is now a tier badge.** The tier name (LV, HV, ZPM, LuV, UHV, ...) is drawn by the mod on a coloured gradient tile, one colour per tier, with the text scaled down when needed, so the long names no longer overflow the box. GregTech's own text label is hidden; its click-to-step-overclock button is kept over the box, and the badge reads the current tier from GregTech's widget every frame.
+
+## 0.32
+
+### Fixed
+* **Only the Assembly Line keeps GregTech's research slot.** 0.31 skipped the research box for every recipe type GregTech flags as having a research slot, which also caught other assembler-style machines. Now only `gtceu:assembly_line` is skipped. Every other category with research, such as a prototype assembler, gets the research box in the icon row again.
+
+## 0.31
+
+### Fixed
+* **Assembly Line research stays GregTech's own.** Recipe types with GregTech's dedicated research slot no longer get a research box in the icon row at all (JEI and EMI), so there is no duplicate and nothing near GregTech's research slot is touched.
+
+## 0.30
+
+### Fixed
+* **GregTech's own slots are left alone, including the Assembly Line research slot.** The 0.29 overlap fix could grab any slot near the icon row. It now only moves GregTech's native coil icon (the plain cycling coil slot on the Electric Blast Furnace and similar). Item input, fluid input and research slots are never moved or hidden, so the Assembly Line's dedicated research slot stays exactly where GregTech puts it.
+
+## 0.29
+
+### Fixed
+* **Electric Blast Furnace (and other categories with GregTech's own coil icon) no longer overlap the icon row.** GregTech places its own coil slot near the bottom right of those cards, which landed on top of our circuit and voltage boxes. The mod now finds any GregTech slot that overlaps the row and moves it into the coil box, with a matching frame, so the native coil icon becomes the coil box of the row. If the mod already shows its own coil icon for the recipe, GregTech's duplicate is hidden instead.
+
+## 0.28
+
+### Changed
+* **Icon row at the bottom right of the recipe page.** Research, coil, circuit and voltage now sit in one row of four equal boxes, left to right in that order, aligned to the bottom right of the card. In 0.27 the circuit was a badge in the badge grid, which added a whole extra row and made the card much taller. It is now a box in the icon row, so the only extra height is one row of 20 pixels (plus any text lines and badges the category already had). A box is only drawn when the recipe has that info, and the voltage box is always the rightmost.
+* **Voltage label moved into the last box.** GregTech's own tier label (EV, HV, ...) is moved into the fourth box and centred, with GregTech's click-to-step-overclock button resized to match, so the overclock control still works. This only happens in categories that have the icon row.
+* **Research is one box.** The research data item is shown in the research box. If the research is for a specific item, that item is named in the tooltip; the separate target icon and arrow are gone. Research and coil no longer share a position, so a recipe with both shows both.
+* **Frames use GregTech's slot texture**, added to the recipe widget under the voltage label, so the boxes match GregTech's own slots. EMI slots in the row have their own background turned off to avoid a double frame.
+* **Card height.** A category's extra height is now the text and badge height plus one 20 pixel row when any of its recipes has research, a coil or a circuit, instead of the larger of the two.
+* **JEI fallback tooltip** over the row now covers the coil, research and circuit boxes separately.
+* **README documents the icon row** in a new section replacing "Programmed circuit badge".
+* **Version bumped to 0.28.**
+
+### Fixed
+* **The circuit no longer adds a badge row.** The circuit is no longer part of the badge grid, so it does not grow the card by a badge row or push the other badges down.
+
+## 0.27
+
+### Added
+* **Programmed circuit badge.** GregTech shows a recipe's programmed circuit as an item input. A recipe that already uses every item slot of its machine (three inputs on a Large Chemical Reactor, for example) had no slot left for it, so the circuit was missing from the recipe page. The circuit is now removed from the item input slots and drawn as the first badge in the badge grid, as the circuit item with its configuration number, with the tooltip "Programmed circuit" and "Set the machine's circuit to N". This applies to every GregTech recipe type on both EMI and JEI, and needs no change to any recipe.
+* **Circuit badge is a recipe lookup in JEI.** On JEI the badge is registered as an input slot, so pressing R or U on a circuit still lists the recipes that use it, as it did when the circuit sat in an item slot.
+* **`showCircuitBadge` setting.** New option in `config/gtextras.json` (default `true`) to turn the circuit badge off. It is also off when `enabled`, `showExtraBadges` or the active viewer's integration (`jeiEnabled`, or EMI) is off, and the circuit then stays in its slot as before.
+* **New lang keys** `gtextras.tooltip.badge.circuit` and `gtextras.tooltip.badge.circuit_config`.
+
+### Changed
+* **`GtRecipeWidgetMixin` filters the circuit out of the item input list.** A new `@ModifyArg` on the first `Table.put` in `GTRecipeWidget.collectStorage` hands GregTech a copy of the input list without the circuit. The recipe itself is never changed, only the list the viewer lays out. It is `require = 0`, so if a GregTech update moves that call the circuit simply shows in its slot again.
+* **Badge grid grows by one row** for categories whose recipes use a circuit, and the circuit badge sorts before the mana, source, blood, will and rotation badges.
+* **README documents the circuit badge** in a new "Programmed circuit badge" section, the feature list, the requirements table and the badge configuration.
+* **Version bumped to 0.27.**
+
 ## 0.26
 
 ### Added

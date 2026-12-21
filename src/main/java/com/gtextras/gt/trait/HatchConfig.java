@@ -13,7 +13,7 @@ public final class HatchConfig {
 
     public static final int MIN_TIER = GTValues.LV;
     public static final int MAX_TIER = GTValues.UV;
-    private static final String[] RESOURCES = { "mana", "source", "blood", "will" };
+    private static final String[] RESOURCES = { "mana", "source", "blood", "will", "orb" };
 
     private static final Map<String, ForgeConfigSpec.IntValue> STORAGE = new HashMap<>();
     private static final Map<String, ForgeConfigSpec.IntValue> RATE = new HashMap<>();
@@ -64,6 +64,10 @@ public final class HatchConfig {
 
     private static int defaultRate(String resource, int tier) {
         int storage = defaultStorage(resource, tier);
+        if (resource.equals("orb")) {
+            int[] perTick = { 0, 10, 50, 100, 200, 500, 1000, 2000, 5000 };
+            return perTick[Math.max(1, Math.min(8, tier))];
+        }
         return switch (resource) {
             case "mana" -> Math.max(1, storage / 1000);
             case "source" -> Math.max(1, storage / 250);

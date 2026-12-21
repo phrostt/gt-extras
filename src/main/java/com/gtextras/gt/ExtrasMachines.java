@@ -13,6 +13,7 @@ import com.gtextras.GTExtras;
 import com.gtextras.gt.blood.BloodContainer;
 import com.gtextras.gt.blood.BloodHatchMachine;
 import com.gtextras.gt.mana.ManaContainer;
+import com.gtextras.gt.trait.HatchConfig;
 import com.gtextras.gt.mana.ManaHatchMachine;
 import com.gtextras.gt.source.SourceContainer;
 import com.gtextras.gt.source.SourceHatchMachine;
@@ -35,6 +36,7 @@ public final class ExtrasMachines {
     public static final MachineDefinition[] BLOOD_OUTPUT_HATCH = new MachineDefinition[GTValues.TIER_COUNT];
     public static final MachineDefinition[] WILL_INPUT_HATCH = new MachineDefinition[GTValues.TIER_COUNT];
     public static final MachineDefinition[] WILL_OUTPUT_HATCH = new MachineDefinition[GTValues.TIER_COUNT];
+    public static final MachineDefinition[] ORB_HOLDER_HATCH = new MachineDefinition[GTValues.TIER_COUNT];
 
     public static MachineDefinition STERILE_CLEANING_MAINTENANCE_HATCH;
 
@@ -92,6 +94,18 @@ public final class ExtrasMachines {
             BLOOD_OUTPUT_HATCH[tier] = hatch("blood_output_hatch", "Blood Output Hatch", tier,
                     (holder, t) -> new BloodHatchMachine(holder, IO.OUT, t), ExtrasAbilities.BLOOD_OUTPUT,
                     () -> tips.apply(true));
+        }
+    }
+
+    public static void initOrbHolder() {
+        for (int tier = MIN_TIER; tier <= MAX_TIER; tier++) {
+            final int fixedTier = tier;
+            ORB_HOLDER_HATCH[tier] = hatch("orb_holder_hatch", "Orb Holder Hatch", tier,
+                    (holder, t) -> new com.gtextras.gt.blood.OrbHolderHatchMachine(holder, t), ExtrasAbilities.ORB_HOLDER,
+                    () -> java.util.List.of(
+                            Component.translatable("gtextras.tooltip.storage", String.format("%,d", HatchConfig.storage("orb", fixedTier)), "LP"),
+                            Component.translatable("gtextras.tooltip.rate", String.format("%,d", HatchConfig.rate("orb", fixedTier)), "LP"),
+                            Component.translatable("gtextras.tooltip.orb_holder")));
         }
     }
 
