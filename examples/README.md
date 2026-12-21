@@ -4,7 +4,11 @@
 
 **Mana, Source, Blood and Demonic Will for GregTech CEu Modern, configurable linked Bridge hatches, a Link Tool, a Create Rotation Interface and smarter recipe pages.**
 
+<<<<<<< HEAD
 Minecraft 1.20.1 · Forge 47+ · GTCEu 7.5.x · version 0.45
+=======
+Minecraft 1.20.1 · Forge 47+ · GTCEu 7.5.x · version 0.40
+>>>>>>> 6905cf661a49c2f7b2be0d8945b2c0f1b49b373c
 
 </div>
 

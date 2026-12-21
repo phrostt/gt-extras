@@ -16,7 +16,10 @@ public class GtRecipeWidgetMixin {
 
     @Inject(method = "initializeRecipeTextWidget", at = @At("TAIL"), remap = false, require = 0)
     private void gtextras$placeRow(CallbackInfo ci) {
+<<<<<<< HEAD
         com.gtextras.StageDisplay.add(this);
+=======
+>>>>>>> 6905cf661a49c2f7b2be0d8945b2c0f1b49b373c
         com.gtextras.RecipeRow.apply(this);
     }
 

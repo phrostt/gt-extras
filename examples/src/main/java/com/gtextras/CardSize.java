@@ -150,6 +150,10 @@ public final class CardSize {
             ExtraBadges.restoreText(savedText);
         }
         ROW.put(type.registryName.toString(), icon);
+<<<<<<< HEAD
         return CoilInfo.extraHeight(maxLines, maxBadges, icon) + stageLines * 10;
+=======
+        return CoilInfo.extraHeight(maxLines, maxBadges, icon);
+>>>>>>> 6905cf661a49c2f7b2be0d8945b2c0f1b49b373c
     }
 }

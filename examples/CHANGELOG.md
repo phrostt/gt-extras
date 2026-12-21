@@ -1,5 +1,6 @@
 # Changelog
 
+<<<<<<< HEAD
 ## 0.45
 
 ### Added
@@ -50,6 +51,8 @@
 * Untested in game. The Stage readout is the machine progress line; The One Probe is not wired separately.
 * If the output is full when a stage pays out, that stage's item is lost; room is only checked when the recipe starts.
 
+=======
+>>>>>>> 6905cf661a49c2f7b2be0d8945b2c0f1b49b373c
 ## 0.40
 
 ### Changed
