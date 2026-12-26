@@ -1,0 +1,34 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "elementalcraft"
+        }
+      ],
+      "advancement": {
+        "parent": "elementalcraft:main/root",
+        "criteria": {
+          "has_buddingshrine": {
+            "conditions": {
+              "items": [
+                {
+                  "items": [
+                    "elementalcraft:buddingshrine"
+                  ]
+                }
+              ]
+            },
+            "trigger": "minecraft:inventory_changed"
+          }
+        },
+        "requirements": [
+          [
+            "has_buddingshrine"
+          ]
+        ]
+      }
+    }
+  ]
+}

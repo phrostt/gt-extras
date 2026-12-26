@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "bloodmagic:life_essence_fluid",
+      "required": false
+    },
+    {
+      "id": "evilcraft:blood",
+      "required": false
+    }
+  ]
+}

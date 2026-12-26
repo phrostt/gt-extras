@@ -29,8 +29,8 @@ Two bridges ship with the mod:
 
 | Hatch | Identifier |
 |---|---|
-| Plain | `gtextras:<bridge>_input_hatch_<tier>` and `gtextras:<bridge>_output_hatch_<tier>` |
-| With an amperage rating | `gtextras:<bridge>_input_hatch_<tier>_<n>a` and `gtextras:<bridge>_output_hatch_<tier>_<n>a` |
+| Plain | `gtceu:<bridge>_input_hatch_<tier>` and `gtceu:<bridge>_output_hatch_<tier>` |
+| With an amperage rating | `gtceu:<bridge>_input_hatch_<tier>_<n>a` and `gtceu:<bridge>_output_hatch_<tier>_<n>a` |
 
 `<tier>` is one of `lv`, `mv`, `hv`, `ev`, `iv`, `luv`, `zpm`, `uv`. `<n>` is 1, 2, 4, 8 or 16.
 
@@ -74,7 +74,7 @@ The energy part of a hatch is not a recipe resource. A multiblock's recipes cann
 
 ## 3. Linking
 
-Use the Link Tool.
+Use a screwdriver.
 
 1. Click the **output** hatch to select it.
 2. Right click an **input** hatch of the **same bridge**.
@@ -83,7 +83,7 @@ Rules:
 
 - A link always runs from an output to an input. A loop needs one link in each direction.
 - Up to 10 inputs per output. Packets go to them in order or round robin.
-- The distance limit for the Link Tool is the larger of the bridge's `range` and, if energy is on, `energy.range`.
+- The distance limit for a screwdriver is the larger of the bridge's `range` and, if energy is on, `energy.range`.
 - Packets travel only within `range`. Energy travels only within `energy.range`.
 - Both ends must be in loaded chunks for anything to move.
 
@@ -288,7 +288,7 @@ Every hatch has a crafting recipe in the mod's data. The shipped ones:
 - **Plain and 1A hatches.** A shaped recipe with a machine hull, two circuits and two plates of the tier, and the bridge's `hatchItem` in the plate row next to the hull.
 - **Higher ratings (2A to 16A).** A shapeless recipe: two hatches of half the rating, plus the `hatchItem`. A 16A hatch needs 16 1A hatches and 15 of the `hatchItem`.
 
-The recipes use the ingredient type `gtextras:bridge_item`, which reads the bridge's `hatchItem` when recipes load. Every recipe also has a condition that the hatch exists, so hatches removed by `tiers` or `amperages` do not cause recipe errors.
+The recipes use the ingredient type `gtceu:bridge_item`, which reads the bridge's `hatchItem` when recipes load. Every recipe also has a condition that the hatch exists, so hatches removed by `tiers` or `amperages` do not cause recipe errors.
 
 ---
 
@@ -376,7 +376,7 @@ Setup:
 2. Craft a UV Wireless Energy **output** hatch and a UV **input** hatch.
 3. Place the output hatch touching a UV cable or generator.
 4. Place the input hatch within 64 blocks, touching a UV cable or a machine's energy input face.
-5. Link them with the Link Tool.
+5. Link them with a screwdriver.
 
 The input hatch's screen shows its energy bar filling and emptying. Both ends must be in loaded chunks.
 
@@ -392,11 +392,11 @@ The input hatch's screen shows its energy bar filling and emptying. Both ends mu
    - `assets/gtextras/models/block/machine/part/<bridge>_<input|output>_hatch.json`
    - `assets/gtextras/textures/block/overlay/machine/overlay_<bridge>_<input|output>.png` and `_emissive.png`
 3. For rated hatches, add the same files with `_<n>a` after the tier.
-4. Add a crafting recipe for each hatch. For the centre ingredient use `{"type": "gtextras:bridge_item", "bridge": "<bridge>"}`.
+4. Add a crafting recipe for each hatch. For the centre ingredient use `{"type": "gtceu:bridge_item", "bridge": "<bridge>"}`.
 5. Add the hatch names to a lang file under `block.gtextras.<hatch id>`.
 6. Recolour the overlay PNGs to match the bridge colour. The colour of the overlay is part of the texture.
 
-These files can live in a resource pack or in the pack's `kubejs/assets/gtextras` folder.
+These files can live in a resource pack or in the pack's `kubejs/assets/gtceu` folder.
 
 ---
 
@@ -426,13 +426,15 @@ On JEI and EMI cards, bridge packets are listed below the usual lines:
 
 ```
 bridge in:
-gtceu:bose_einstein_condensate
+bose_einstein_condensate
+  1,000 mB
 
 bridge out:
 data resonance
+  x1
 ```
 
-The card grows to fit the lines. Item, fluid and tag packets show the name. `data` packets show `data <name>`. Names over 30 characters are cut off.
+The card grows to fit the lines. Each packet shows its name (without the namespace) and, on the next line, its amount: `<n> mB` for a fluid, `x<n>` for item, tag and data packets. `data` packets show `data <name>`. Names over 28 characters are cut off.
 
 ---
 

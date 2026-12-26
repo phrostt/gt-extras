@@ -21,7 +21,7 @@ import java.util.stream.Stream;
 
 public final class BridgeItemIngredient extends AbstractIngredient {
 
-    public static final ResourceLocation ID = new ResourceLocation(GTExtras.MOD_ID, "bridge_item");
+    public static final ResourceLocation ID = new ResourceLocation(com.gtextras.gt.ExtrasIds.NAMESPACE, "bridge_item");
     public static final Serializer SERIALIZER = new Serializer();
     private static final String FALLBACK = "minecraft:ender_eye";
 
@@ -60,6 +60,7 @@ public final class BridgeItemIngredient extends AbstractIngredient {
 
     public static void register() {
         CraftingHelper.register(ID, SERIALIZER);
+        CraftingHelper.register(new ResourceLocation(GTExtras.MOD_ID, "bridge_item"), new Serializer());
     }
 
     private static String specFor(String bridge) {

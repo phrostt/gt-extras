@@ -16,6 +16,10 @@ Needed:
 - `BloodMagic-1.18-1.20.1-3.3.8-50.jar` (needed for the Will hatches)
 - `pipez-forge-1.20.1-1.2.26.jar` (energy push mixin)
 - `forestry-1.20.1-2.11.2.jar` (Forestry individual ingredient)
+- `almostunified-forge-1.20.1-0.11.0.jar` (faster duplicate check)
+- `elementalcraft-1.20.1-6.0.1.jar` (ElementalCraft fixes)
+- `appliedenergistics2-forge-15.4.12.jar` and `applied-botanics-forge-1.5.2.jar`
+- `architectury-9.2.14-forge.jar`
 - `ponder-*.jar` and `flywheel-*.jar` (Create needs both to compile)
 
 Only the classes the hatch code touches must resolve, so extra jars do no harm.

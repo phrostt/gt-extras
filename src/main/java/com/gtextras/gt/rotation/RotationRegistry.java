@@ -1,6 +1,6 @@
 package com.gtextras.gt.rotation;
 
-import com.gtextras.GTExtras;
+import com.gtextras.gt.ExtrasIds;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -15,16 +15,16 @@ import net.minecraftforge.registries.RegistryObject;
 
 public final class RotationRegistry {
 
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, GTExtras.MOD_ID);
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, GTExtras.MOD_ID);
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, ExtrasIds.NAMESPACE);
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ExtrasIds.NAMESPACE);
     private static final DeferredRegister<BlockEntityType<?>> TYPES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, GTExtras.MOD_ID);
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ExtrasIds.NAMESPACE);
 
     public static final RegistryObject<Block> INTERFACE = BLOCKS.register("rotation_interface",
             () -> new RotationInterfaceBlock(BlockBehaviour.Properties.of().strength(2.0f, 3.0f)
                     .sound(SoundType.METAL).requiresCorrectToolForDrops()));
 
-    public static final RegistryObject<Item> INTERFACE_ITEM = ITEMS.register("rotation_interface",
+    public static final RegistryObject<Item> INTERFACE_ITEM = ExtrasIds.own(ITEMS.register("rotation_interface",
             () -> new BlockItem(INTERFACE.get(), new Item.Properties()) {
                 @Override
                 public void appendHoverText(net.minecraft.world.item.ItemStack stack,
@@ -34,7 +34,7 @@ public final class RotationRegistry {
                     tooltip.add(net.minecraft.network.chat.Component.translatable("gtextras.tooltip.rotation_interface")
                             .withStyle(net.minecraft.ChatFormatting.GRAY));
                 }
-            });
+            }));
 
     public static final RegistryObject<BlockEntityType<RotationInterfaceBlockEntity>> INTERFACE_TYPE =
             TYPES.register("rotation_interface", () -> BlockEntityType.Builder

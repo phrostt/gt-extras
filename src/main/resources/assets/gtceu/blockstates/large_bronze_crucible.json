@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "gtceu:block/machine/large_bronze_crucible"
+    },
+    "facing=east": {
+      "model": "gtceu:block/machine/large_bronze_crucible",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "gtceu:block/machine/large_bronze_crucible",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "gtceu:block/machine/large_bronze_crucible",
+      "y": 270
+    }
+  }
+}

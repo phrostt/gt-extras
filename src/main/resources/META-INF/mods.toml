@@ -13,7 +13,7 @@ credits="Built for GregTech CEu Modern, with support for Botania, Ars Nouveau, B
 description='''
 GT Extras adds resource hatches and recipe-page info for GregTech CEu Modern.
 
-Hatches (LV to UV): Botania mana, Ars Nouveau Source, Blood Magic blood and the five types of Demonic Will, usable as multiblock parts and in KubeJS recipes, with a Link Tool for mana and source and ME network support.
+Hatches (LV to UV): Botania mana, Ars Nouveau Source, Blood Magic blood and the five types of Demonic Will, usable as multiblock parts and in KubeJS recipes, linked with any screwdriver, with ME network support.
 
 Create Rotation Interface: a block set to Input or Output that lets a GregTech multiblock consume or generate Create rotation.
 
@@ -54,6 +54,13 @@ Every other mod is optional. Each feature turns on when the mod it needs is inst
     modId="jei"
     mandatory=false
     versionRange="[15,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.gtextras]]
+    modId="elementalcraft"
+    mandatory=false
+    versionRange="*"
     ordering="AFTER"
     side="BOTH"
 

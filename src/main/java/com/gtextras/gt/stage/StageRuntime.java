@@ -7,6 +7,9 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public final class StageRuntime {
 
     private StageRuntime() {
@@ -18,7 +21,7 @@ public final class StageRuntime {
         return a * b;
     }
 
-    public static GTRecipe payout(java.util.List<String> specs, int multiplier) {
+    public static GTRecipe payout(List<String> specs, int multiplier) {
         if (specs == null || specs.isEmpty()) {
             return null;
         }
@@ -42,29 +45,77 @@ public final class StageRuntime {
         return any ? builder.buildRawRecipe() : null;
     }
 
-    public static String line(CompoundTag stage, int index) {
-        boolean repeat = stage.getBoolean("repeat");
-        java.util.List<String> items = StageData.specs(stage, "success");
-        String item = items.isEmpty() ? null : name(items.get(0)) + (items.size() > 1 ? " +" + (items.size() - 1) : "");
-        double chance = stage.getDouble("chance");
-        String pct = chance == Math.rint(chance) ? String.valueOf((int) chance) : String.valueOf(chance);
-        String text = (index + 1) + ": " + pct + "%%";
-        if (item != null) {
-            text += " " + item;
+    private static final int NAME_LIMIT = 26;
+
+    public static List<String> lines(ListTag stages) {
+        List<String> out = new ArrayList<>();
+        boolean detail = false;
+        for (int i = 0; i < stages.size(); i++) {
+            CompoundTag stage = stages.getCompound(i);
+            if (!StageData.specs(stage, "fail").isEmpty()
+                    || (i < stages.size() - 1 && !StageData.specs(stage, "success").isEmpty())) {
+                detail = true;
+            }
         }
-        if (repeat) {
-            text += item != null ? " (retry)" : " retry";
+        for (int i = 0; i < stages.size(); i++) {
+            CompoundTag stage = stages.getCompound(i);
+            double chance = stage.getDouble("chance");
+            boolean repeat = stage.getBoolean("repeat");
+            String text = "Stage " + (i + 1) + ": " + number(chance) + "%%";
+            if (chance < 100) {
+                text += repeat ? ", retries on fail" : ", ends on fail";
+            }
+            out.add(text);
+            if (detail) {
+                addItems(out, "  Gives ", StageData.specs(stage, "success"));
+                if (!repeat && chance < 100) {
+                    addItems(out, "  Fail: ", StageData.specs(stage, "fail"));
+                }
+            }
         }
-        return text;
+        return out;
+    }
+
+    public static double averageTries(ListTag stages) {
+        double reach = 1.0;
+        double tries = 0;
+        for (int i = 0; i < stages.size(); i++) {
+            CompoundTag stage = stages.getCompound(i);
+            double p = stage.getDouble("chance") / 100.0;
+            if (stage.getBoolean("repeat")) {
+                if (p <= 0) {
+                    return -1;
+                }
+                tries += reach / p;
+            } else {
+                tries += reach;
+                reach *= p;
+            }
+        }
+        return tries;
+    }
+
+    private static String number(double value) {
+        return value == Math.rint(value) ? String.valueOf((long) value) : String.valueOf(value);
+    }
+
+    private static void addItems(List<String> out, String prefix, List<String> specs) {
+        for (String spec : specs) {
+            out.add(prefix + name(spec));
+        }
     }
 
     private static String name(String spec) {
-        String id = StageData.id(spec);
-        String path = id.substring(id.indexOf(':') + 1).replace('_', ' ');
-        return path.length() > 12 ? path.substring(0, 12) : path;
-    }
-
-    public static int lineCount(ListTag stages) {
-        return stages.size();
+        String text;
+        if (StageData.isFluid(spec)) {
+            FluidStack fluid = StageData.fluid(spec, 1);
+            text = StageData.amount(spec) + " mB " + (fluid.isEmpty() ? StageData.id(spec) : fluid.getDisplayName().getString());
+        } else {
+            ItemStack stack = StageData.item(spec, 1);
+            int count = StageData.amount(spec);
+            text = (count > 1 ? count + "x " : "") + (stack.isEmpty() ? StageData.id(spec) : stack.getHoverName().getString());
+        }
+        text = text.length() > NAME_LIMIT ? text.substring(0, NAME_LIMIT - 2).trim() + ".." : text;
+        return text.replace("%", "%%");
     }
 }

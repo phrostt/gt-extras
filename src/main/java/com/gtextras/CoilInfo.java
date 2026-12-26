@@ -103,7 +103,7 @@ public final class CoilInfo {
         int iconX = circuitX - BOX_STEP;
         int dataX = iconX - BOX_STEP;
         int iconY = displayHeight - SLOT_SIZE - BOTTOM_MARGIN + config.offsetY;
-        return new Layout(textX, textY1, textY2, iconX, iconY, dataX, dataX + 20, iconY + 4, textX, padTop + 1,
+        return new Layout(textX, textY1, textY2, iconX, iconY, dataX, dataX + 20, iconY + 4, textX, padTop + 1 + StageDisplay.shift(recipe),
                 circuitX, voltageX);
     }
 

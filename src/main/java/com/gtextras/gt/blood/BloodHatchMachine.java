@@ -43,7 +43,7 @@ public class BloodHatchMachine extends TieredPartMachine implements IUIMachine {
             }
             HatchUI.scrollChoices(panel, "Output fluid", 60, names, container::fluidIndex, container::selectFluid);
         }
-        HatchUI.links(panel, container, "Link Tool", "Linked altars");
+        HatchUI.links(panel, container, "screwdriver", "Linked altars");
         return HatchUI.finish(this, player, panel);
     }
 

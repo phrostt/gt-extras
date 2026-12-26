@@ -20,6 +20,10 @@ public final class HatchConfig {
     private static final Map<String, ForgeConfigSpec.IntValue> COST = new HashMap<>();
     public static final ForgeConfigSpec SPEC;
     private static final ForgeConfigSpec.BooleanValue PARTICLES;
+    private static final ForgeConfigSpec.BooleanValue REMOVE_PURIFIED_ORES;
+    private static final int BEAM_MIN = GTValues.HV, BEAM_MAX = GTValues.UHV;
+    private static final int[] DEFAULT_BEAM_TICKS = { 80, 60, 40, 30, 20, 15, 10 };
+    private static final Map<Integer, ForgeConfigSpec.IntValue> BEAM_TICKS = new HashMap<>();
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -40,6 +44,14 @@ public final class HatchConfig {
             }
             builder.pop();
         }
+        builder.comment("Ticks one beam of the Meteor Platform needs for one block, per energy tier. 20 ticks are a second. Tiers above UHV use the UHV value.")
+                .push("meteorBeamTicks");
+        for (int tier = BEAM_MIN; tier <= BEAM_MAX; tier++) {
+            BEAM_TICKS.put(tier, builder.defineInRange(GTValues.VN[tier].toLowerCase(), defaultBeamTicks(tier), 1, 72000));
+        }
+        builder.pop();
+        REMOVE_PURIFIED_ORES = builder.comment("Leave out ElementalCraft's purified ores and their recipes. They add an item for every ore in the pack and seconds of loading. Takes effect on the next world load or /reload.")
+                .define("removePurifiedOres", true);
         SPEC = builder.build();
     }
 
@@ -47,6 +59,10 @@ public final class HatchConfig {
 
     public static void register() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, SPEC, "gtextras-hatches.toml");
+    }
+
+    public static boolean removePurifiedOres() {
+        return SPEC.isLoaded() ? REMOVE_PURIFIED_ORES.get() : REMOVE_PURIFIED_ORES.getDefault();
     }
 
     private static String key(String resource, int tier) {
@@ -73,6 +89,19 @@ public final class HatchConfig {
             case "source" -> Math.max(1, storage / 250);
             default -> Math.max(1, storage / 100);
         };
+    }
+
+    private static int defaultBeamTicks(int tier) {
+        return DEFAULT_BEAM_TICKS[tier - BEAM_MIN];
+    }
+
+    public static int beamTicks(int tier) {
+        int known = Math.max(BEAM_MIN, Math.min(BEAM_MAX, tier));
+        try {
+            return BEAM_TICKS.get(known).get();
+        } catch (RuntimeException e) {
+            return defaultBeamTicks(known);
+        }
     }
 
     public static boolean particles() {

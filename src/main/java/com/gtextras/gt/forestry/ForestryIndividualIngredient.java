@@ -25,7 +25,7 @@ import java.util.stream.Stream;
 
 public final class ForestryIndividualIngredient extends AbstractIngredient {
 
-    public static final ResourceLocation ID = new ResourceLocation(GTExtras.MOD_ID, "forestry_individual");
+    public static final ResourceLocation ID = new ResourceLocation(com.gtextras.gt.ExtrasIds.NAMESPACE, "forestry_individual");
     public static final Serializer SERIALIZER = new Serializer();
     private static final String DEFAULT_STAGE = "drone";
 
@@ -43,6 +43,7 @@ public final class ForestryIndividualIngredient extends AbstractIngredient {
 
     public static void register() {
         CraftingHelper.register(ID, SERIALIZER);
+        CraftingHelper.register(new ResourceLocation(GTExtras.MOD_ID, "forestry_individual"), new Serializer());
     }
 
     private ILifeStage findStage(ISpeciesType<?, ?> type) {

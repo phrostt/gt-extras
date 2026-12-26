@@ -62,6 +62,7 @@ public final class RecipeRow {
                 if (voltage != null) {
                     boxes.add(layout.voltageX());
                 }
+                moveDimensions(group, recipe, boxes, xOffset, layout);
                 int index = voltage != null ? group.widgets.indexOf(voltage) : group.widgets.size();
                 if (index < 0) {
                     index = group.widgets.size();
@@ -220,6 +221,24 @@ public final class RecipeRow {
             }
         } catch (Throwable error) {
             com.gtextras.GTExtras.LOGGER.warn("[{}] could not move the native coil slot", com.gtextras.GTExtras.MOD_ID, error);
+        }
+    }
+
+    /** GregTech draws the icon of a recipe's dimension where the circuit badge is, so it gets a place of its own in the row. */
+    private static void moveDimensions(WidgetGroup group, GTRecipe recipe, List<Integer> boxes, int xOffset, CoilInfo.Layout layout) {
+        if (boxes.isEmpty()) {
+            return;
+        }
+        var card = recipe.recipeType.getRecipeUI().getJEISize();
+        int nativeX = card.width - xOffset - 44, nativeY = card.height - 32;
+        int x = Collections.min(boxes);
+        for (Widget child : new ArrayList<>(group.widgets)) {
+            if (!(child instanceof SlotWidget) || child.getSelfPositionX() != nativeX || child.getSelfPositionY() != nativeY) {
+                continue;
+            }
+            x -= CoilInfo.BOX_STEP;
+            group.addWidget(group.widgets.indexOf(child), frame(x, xOffset, layout));
+            child.setSelfPosition(x - xOffset, layout.iconY());
         }
     }
 

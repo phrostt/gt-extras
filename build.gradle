@@ -30,6 +30,11 @@ tasks.withType(JavaCompile).configureEach {
     // downgraded via its own -AMSG_<NAME>=<level> option.
     options.compilerArgs << "-AdisableTargetValidator=true"
     options.compilerArgs << "-AMSG_MIXIN_SOFT_TARGET_NOT_FOUND=warning"
+
+    // The Mixin refmap is written beside the classes but is not a declared
+    // output, so a compile restored from the build cache would leave it out of
+    // the jar and every Mixin would fail to apply.
+    outputs.cacheIf { false }
 }
 
 version = mod_version

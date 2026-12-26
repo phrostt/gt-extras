@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "bloodmagic"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "gtceu"
+    }
+  ],
+  "pattern": [
+    "PPP",
+    "CHC",
+    "SXS"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/terrasteel"
+    },
+    "C": {
+      "tag": "gtceu:circuits/lv"
+    },
+    "H": {
+      "item": "gtceu:lv_machine_hull"
+    },
+    "S": {
+      "item": "bloodmagic:etherealslate"
+    },
+    "X": {
+      "tag": "forge:chests"
+    }
+  },
+  "result": {
+    "item": "gtceu:orb_holder_hatch_lv"
+  }
+}

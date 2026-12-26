@@ -1,0 +1,34 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "elementalcraft"
+        }
+      ],
+      "advancement": {
+        "parent": "elementalcraft:main/root",
+        "criteria": {
+          "has_water_mill_grindstone": {
+            "conditions": {
+              "items": [
+                {
+                  "items": [
+                    "elementalcraft:water_mill_grindstone"
+                  ]
+                }
+              ]
+            },
+            "trigger": "minecraft:inventory_changed"
+          }
+        },
+        "requirements": [
+          [
+            "has_water_mill_grindstone"
+          ]
+        ]
+      }
+    }
+  ]
+}

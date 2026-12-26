@@ -38,7 +38,8 @@ public final class GTExtrasGT {
         com.gtextras.gt.trait.ExtrasFluids.register();
         com.gtextras.gt.trait.HatchConfig.register();
         com.gtextras.gt.bridge.BridgeRegistry.load();
-        REGISTRATE = GTRegistrate.create(GTExtras.MOD_ID);
+        REGISTRATE = GTRegistrate.create(ExtrasIds.NAMESPACE);
+        ExtrasIds.init();
         REGISTRATE.registerRegistrate();
 
         modBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) -> event
@@ -58,7 +59,10 @@ public final class GTExtrasGT {
         if (create) {
             com.gtextras.gt.rotation.RotationRegistry.init(modBus);
         }
-        com.gtextras.gt.tool.ExtrasItems.init(modBus);
+        com.gtextras.gt.steam.SteamBlocks.init(modBus);
+        com.gtextras.gt.tool.ScrewdriverLinks.init();
+        com.gtextras.gt.build.StructureFrames.init();
+        com.gtextras.gt.energy.ForgeEnergyCaps.init();
         if (botania) {
             com.gtextras.gt.mana.ManaCaps.init();
         }
@@ -67,6 +71,14 @@ public final class GTExtrasGT {
         }
         if (blood) {
             com.gtextras.gt.trait.HatchStorageCaps.init();
+            com.gtextras.gt.meteor.MeteorBlocks.init(modBus);
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.gtextras.gt.meteor.MeteorField::onExplosion);
+            if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+                com.gtextras.gt.meteor.MeteorClient.init();
+            }
+        }
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+            com.gtextras.gt.fx.EffectRenderer.init();
         }
         GTExtras.LOGGER.info("[{}] GregTech hatches enabled (botania={}, ars_nouveau={}, create={})",
                 GTExtras.MOD_ID, botania, ars, create);
@@ -79,10 +91,13 @@ public final class GTExtrasGT {
         if (blood) {
             ExtrasMachines.initBlood();
             ExtrasMachines.initOrbHolder();
+            com.gtextras.gt.meteor.MeteorMachines.init();
         }
         if (blood) ExtrasMachines.initWill();
+        ExtrasMachines.initForgeEnergy();
         ExtrasMachines.initCleanroom();
         com.gtextras.gt.bridge.BridgeMachines.init();
+        com.gtextras.gt.steam.SteamMachines.init();
     }
 
     private static void registerConditions() {

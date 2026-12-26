@@ -126,7 +126,7 @@ public final class BridgeUI {
                 container.markLinksDirty();
             });
             y += 17;
-            group.addWidget(text(8, y, "Link with the Link Tool: select this hatch,"));
+            group.addWidget(text(8, y, "Link with a screwdriver: click this hatch,"));
             y += 10;
             group.addWidget(text(8, y, "then click an input hatch of the same bridge."));
             y += 12;

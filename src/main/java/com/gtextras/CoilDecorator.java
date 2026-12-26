@@ -74,6 +74,11 @@ public class CoilDecorator implements EmiRecipeDecorator {
             }
         }
 
+        if (config.showText && !nativeCoil && info.hasCoil()) {
+            widgets.addDrawable(layout.gridX(), layout.iconY(), 100, CoilInfo.SLOT_SIZE,
+                    (g, mx, my, delta) -> ExtraBadges.drawCoil(g, layout, info));
+        }
+
         if (info.hasCoil()) {
             CoilIndex.Coil coil = info.coil();
             java.util.List<dev.emi.emi.api.stack.EmiIngredient> options = new java.util.ArrayList<>();

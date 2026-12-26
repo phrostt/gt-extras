@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "gtceu:block/rotation_interface"
+    },
+    "axis=y": {
+      "model": "gtceu:block/rotation_interface"
+    },
+    "axis=z": {
+      "model": "gtceu:block/rotation_interface"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "gtceu:block/machine/large_bronze_drawing_bench"
+    },
+    "facing=east": {
+      "model": "gtceu:block/machine/large_bronze_drawing_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "gtceu:block/machine/large_bronze_drawing_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "gtceu:block/machine/large_bronze_drawing_bench",
+      "y": 270
+    }
+  }
+}

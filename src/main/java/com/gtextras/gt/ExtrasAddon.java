@@ -8,6 +8,7 @@ import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.integration.kjs.recipe.components.ContentJS;
 
 import com.gtextras.GTExtras;
+import com.gtextras.gt.energy.ForgeEnergyCapability;
 
 import com.mojang.datafixers.util.Pair;
 
@@ -31,6 +32,13 @@ public class ExtrasAddon implements IGTAddon {
     }
 
     @Override
+    public void addRecipes(java.util.function.Consumer<net.minecraft.data.recipes.FinishedRecipe> provider) {
+        if (net.minecraftforge.fml.ModList.get().isLoaded("bloodmagic")) {
+            com.gtextras.gt.meteor.MeteorCrafting.add(provider);
+        }
+    }
+
+    @Override
     public void registerRecipeCapabilities() {
         GTRegistries.RECIPE_CAPABILITIES.register(ExtrasCapabilities.MANA.name, ExtrasCapabilities.MANA);
         GTRegistries.RECIPE_CAPABILITIES.register(ExtrasCapabilities.SOURCE.name, ExtrasCapabilities.SOURCE);
@@ -38,6 +46,7 @@ public class ExtrasAddon implements IGTAddon {
         for (AmountRecipeCapability will : ExtrasCapabilities.WILL) {
             GTRegistries.RECIPE_CAPABILITIES.register(will.name, will);
         }
+        GTRegistries.RECIPE_CAPABILITIES.register(ForgeEnergyCapability.CAP.name, ForgeEnergyCapability.CAP);
         GTRegistries.RECIPE_CAPABILITIES.register(com.gtextras.gt.bridge.BridgeCapability.CAP.name,
                 com.gtextras.gt.bridge.BridgeCapability.CAP);
     }
@@ -50,6 +59,8 @@ public class ExtrasAddon implements IGTAddon {
         for (AmountRecipeCapability will : ExtrasCapabilities.WILL) {
             register(event, will);
         }
+        event.registerKey(ForgeEnergyCapability.CAP, Pair.<ContentJS<?>, ContentJS<?>>of(
+                new ContentJS<>(NumberComponent.LONG, ForgeEnergyCapability.CAP, false), new ContentJS<>(NumberComponent.LONG, ForgeEnergyCapability.CAP, true)));
         ContentJS<String> bridgeIn = new ContentJS<>(StringComponent.ANY, com.gtextras.gt.bridge.BridgeCapability.CAP, false);
         ContentJS<String> bridgeOut = new ContentJS<>(StringComponent.ANY, com.gtextras.gt.bridge.BridgeCapability.CAP, true);
         event.registerKey(com.gtextras.gt.bridge.BridgeCapability.CAP,

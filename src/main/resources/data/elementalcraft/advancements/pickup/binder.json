@@ -1,0 +1,34 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "elementalcraft"
+        }
+      ],
+      "advancement": {
+        "parent": "elementalcraft:main/root",
+        "criteria": {
+          "has_binder": {
+            "conditions": {
+              "items": [
+                {
+                  "items": [
+                    "elementalcraft:binder"
+                  ]
+                }
+              ]
+            },
+            "trigger": "minecraft:inventory_changed"
+          }
+        },
+        "requirements": [
+          [
+            "has_binder"
+          ]
+        ]
+      }
+    }
+  ]
+}

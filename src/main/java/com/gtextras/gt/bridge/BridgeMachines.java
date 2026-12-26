@@ -43,7 +43,7 @@ public final class BridgeMachines {
                 hatch(def, tier, amps, "output", IO.OUT, BridgeAbilities.output(def.id), List.of(
                         Component.literal("Sends packets produced by recipes to linked " + def.displayName
                                 + " input hatches."),
-                        Component.literal("Link it with the Link Tool, up to " + def.maxLinkRange() + " blocks away."),
+                        Component.literal("Link it with a screwdriver, up to " + def.maxLinkRange() + " blocks away."),
                         Component.literal(def.energyEnabled
                                 ? "Accepts " + GTValues.VN[fixedTier] + " energy from cables and sends it to linked "
                                         + "input hatches up to " + def.energyRange + " blocks away"
@@ -66,7 +66,7 @@ public final class BridgeMachines {
                 .rotationState(RotationState.ALL)
                 .abilities(ability)
                 .modelProperty(GTMachineModelProperties.IS_FORMED, false)
-                .overlayTieredHullModel(new ResourceLocation(GTExtras.MOD_ID, "block/machine/part/" + name))
+                .overlayTieredHullModel(new ResourceLocation(com.gtextras.gt.ExtrasIds.NAMESPACE, "block/machine/part/" + name))
                 .tooltipBuilder((stack, lines) -> lines.addAll(tooltip))
                 .register();
     }

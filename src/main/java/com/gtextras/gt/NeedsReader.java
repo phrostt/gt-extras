@@ -97,11 +97,17 @@ public final class NeedsReader {
             try {
                 com.gtextras.gt.bridge.BridgePacket p = com.gtextras.gt.bridge.BridgePacket.parse(
                         String.valueOf(content.getContent()));
+                String base = p.name();
+                int colon = base.indexOf(':');
+                if (colon >= 0 && colon < base.length() - 1) base = base.substring(colon + 1);
                 String name = p.kind().equals(com.gtextras.gt.bridge.BridgePacket.DATA)
-                        ? "data " + p.name() : p.name();
+                        ? "data " + base : base;
                 if (p.kind().equals(com.gtextras.gt.bridge.BridgePacket.TAG)) name = "#" + name;
-                if (name.length() > 30) name = name.substring(0, 29) + "~";
+                if (name.length() > 28) name = name.substring(0, 27) + "~";
                 names.add(name);
+                String amount = String.format(java.util.Locale.ROOT, "%,d", p.amount());
+                names.add(p.kind().equals(com.gtextras.gt.bridge.BridgePacket.FLUID)
+                        ? "  " + amount + " mB" : "  x" + amount);
             } catch (IllegalArgumentException e) {
                 names.add(String.valueOf(content.getContent()));
             }

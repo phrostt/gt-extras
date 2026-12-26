@@ -1,5 +1,6 @@
 package com.gtextras.gt;
 
+import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.data.RotationState;
@@ -12,6 +13,8 @@ import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gtextras.GTExtras;
 import com.gtextras.gt.blood.BloodContainer;
 import com.gtextras.gt.blood.BloodHatchMachine;
+import com.gtextras.gt.energy.ForgeEnergyContainer;
+import com.gtextras.gt.energy.ForgeEnergyDynamoMachine;
 import com.gtextras.gt.mana.ManaContainer;
 import com.gtextras.gt.trait.HatchConfig;
 import com.gtextras.gt.mana.ManaHatchMachine;
@@ -28,6 +31,8 @@ public final class ExtrasMachines {
     public static final int MIN_TIER = GTValues.LV;
     public static final int MAX_TIER = GTValues.UV;
 
+    private static final int[] FE_AMPERAGES = { 1, 4, 16 };
+    public static final MachineDefinition[][] FE_DYNAMO_HATCH = new MachineDefinition[FE_AMPERAGES.length][];
     public static final MachineDefinition[] MANA_INPUT_HATCH = new MachineDefinition[GTValues.TIER_COUNT];
     public static final MachineDefinition[] MANA_OUTPUT_HATCH = new MachineDefinition[GTValues.TIER_COUNT];
     public static final MachineDefinition[] SOURCE_INPUT_HATCH = new MachineDefinition[GTValues.TIER_COUNT];
@@ -54,8 +59,25 @@ public final class ExtrasMachines {
                         Component.translatable("gtceu.machine.maintenance_hatch_cleanroom_auto.tooltip.0"),
                         Component.translatable("gtceu.machine.maintenance_hatch_cleanroom_auto.tooltip.1"),
                         Component.translatable("gtextras.tooltip.sterile_hatch"))
-                .overlayTieredHullModel(new ResourceLocation(GTExtras.MOD_ID, "block/machine/part/sterile_cleaning_maintenance_hatch"))
+                .overlayTieredHullModel(new ResourceLocation(ExtrasIds.NAMESPACE, "block/machine/part/sterile_cleaning_maintenance_hatch"))
                 .register();
+    }
+
+    public static void initForgeEnergy() {
+        for (int size = 0; size < FE_AMPERAGES.length; size++) {
+            int amperage = FE_AMPERAGES[size];
+            FE_DYNAMO_HATCH[size] = new MachineDefinition[GTValues.TIER_COUNT];
+            for (int tier = MIN_TIER; tier <= (GTCEuAPI.isHighTier() ? GTValues.OpV : GTValues.UHV); tier++) {
+                int fixedTier = tier;
+                FE_DYNAMO_HATCH[size][tier] = hatch(amperage == 1 ? "fe_dynamo_hatch" : "fe_dynamo_hatch_" + amperage + "a", amperage + "A FE Dynamo Hatch", tier,
+                        (holder, t) -> new ForgeEnergyDynamoMachine(holder, t, amperage), ExtrasAbilities.FE_OUTPUT,
+                        () -> java.util.List.of(
+                                Component.translatable("gtextras.tooltip.fe_dynamo"),
+                                Component.translatable("gtextras.tooltip.fe_rate", String.format("%,d", ForgeEnergyContainer.rateFor(fixedTier) * amperage)),
+                                Component.translatable("gtextras.tooltip.storage", String.format("%,d", ForgeEnergyContainer.capacityFor(fixedTier, amperage)), "FE"),
+                                Component.translatable("gtceu.part_sharing.disabled")));
+            }
+        }
     }
 
     public static void initMana() {
@@ -145,7 +167,7 @@ public final class ExtrasMachines {
                 .rotationState(RotationState.ALL)
                 .abilities(ability)
                 .modelProperty(GTMachineModelProperties.IS_FORMED, false)
-                .overlayTieredHullModel(new ResourceLocation(GTExtras.MOD_ID, "block/machine/part/" + name))
+                .overlayTieredHullModel(new ResourceLocation(ExtrasIds.NAMESPACE, "block/machine/part/" + name))
                 .tooltipBuilder((stack, lines) -> lines.addAll(tooltip.get()))
                 .register();
     }

@@ -2,6 +2,8 @@ package com.gtextras;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import net.minecraftforge.fml.loading.FMLPaths;
 
 import java.io.IOException;
@@ -93,6 +95,47 @@ public class CoilConfig {
     /** Activation cost of the Mark of the Falling Tower ritual, shown on the meteor tab (Blood Magic default 250,000 LP). */
     public int meteorActivationCost = 250000;
 
+    /** Leave out JEI's Grindstone tab, which takes seconds to build when a world loads. */
+    public boolean hideGrindstoneTab = true;
+
+    /** Leave out Create's JEI tab that repeats all normal crafting recipes for Mechanical Crafters. */
+    public boolean hideCreateCraftingCopies = true;
+
+    /**
+     * JEI puts the recipes you can craft right now first, and has to build every recipe in the list for that. Lists
+     * longer than this keep their normal order instead. 0 always sorts.
+     */
+    public int jeiCraftableSortLimit = 500;
+
+    /**
+     * Give every mod's ore the macerator and forge hammer recipes of its GregTech material. GregTech only makes them
+     * for its own ore blocks, although its ore processing page shows all of them.
+     */
+    public boolean modOreRecipes = true;
+
+    /** Names in forge:ores/... tags that mean a GregTech material with another name. */
+    public Map<String, String> oreTagMaterials = new LinkedHashMap<>(Map.of(
+            "aluminum", "aluminium",
+            "niter", "saltpeter",
+            "peridot", "olivine",
+            "quartz", "nether_quartz"));
+
+    /** Ores that give a multiple of the crushed ore of a normal one. Powah's drop 1, 2 or 4 raw uraninite. */
+    public Map<String, Integer> oreYields = new LinkedHashMap<>(Map.of(
+            "powah:uraninite_ore", 2,
+            "powah:deepslate_uraninite_ore", 2,
+            "powah:uraninite_ore_dense", 4,
+            "powah:deepslate_uraninite_ore_dense", 4));
+
+    /** Draw the beams, orbs, rings and floating items that scripts give to multiblocks. */
+    public boolean machineEffects = true;
+
+    /** How many blocks away those effects are still drawn. */
+    public int machineEffectsDistance = 64;
+
+    /** How many times as fast as an LV machine the bronze steam multiblocks run a recipe. */
+    public double steamMultiSpeed = 1.5;
+
     /** Nudge the drawn slot if it collides with a category's own widgets. */
     public int offsetX = 0;
     public int offsetY = 0;
@@ -121,15 +164,44 @@ public class CoilConfig {
         Path file = FMLPaths.CONFIGDIR.get().resolve(GTExtras.MOD_ID + ".json");
         if (Files.exists(file)) {
             try (Reader reader = Files.newBufferedReader(file)) {
-                instance = GSON.fromJson(reader, CoilConfig.class);
+                JsonObject written = GSON.fromJson(reader, JsonObject.class);
+                instance = GSON.fromJson(written, CoilConfig.class);
+                if (instance != null && !written.keySet().containsAll(GSON.toJsonTree(instance).getAsJsonObject().keySet())) {
+                    addMissing(file, written);
+                }
             } catch (IOException | RuntimeException e) {
                 GTExtras.LOGGER.error("[{}] could not read {}, using defaults", GTExtras.MOD_ID, file, e);
             }
         }
         if (instance == null) {
             instance = defaults();
-            write(file);
+            write(file, instance);
         }
+    }
+
+    /** Settings newer than the file are added to it with their defaults. What is in it stays as it is. */
+    private static void addMissing(Path file, JsonObject written) {
+        for (Map.Entry<String, JsonElement> setting : GSON.toJsonTree(instance).getAsJsonObject().entrySet()) {
+            if (!written.has(setting.getKey())) written.add(setting.getKey(), setting.getValue());
+        }
+        write(file, written);
+    }
+
+    /** Changes one setting in the file and leaves the rest alone. */
+    public static void save(String setting, boolean value) {
+        Path file = FMLPaths.CONFIGDIR.get().resolve(GTExtras.MOD_ID + ".json");
+        JsonObject written = GSON.toJsonTree(get()).getAsJsonObject();
+        if (Files.exists(file)) {
+            try (Reader reader = Files.newBufferedReader(file)) {
+                JsonObject found = GSON.fromJson(reader, JsonObject.class);
+                if (found != null) written = found;
+            } catch (IOException | RuntimeException e) {
+                GTExtras.LOGGER.error("[{}] could not read {}, not saving {}", GTExtras.MOD_ID, file, setting, e);
+                return;
+            }
+        }
+        written.addProperty(setting, value);
+        write(file, written);
     }
 
     private static CoilConfig defaults() {
@@ -147,11 +219,11 @@ public class CoilConfig {
         return config;
     }
 
-    private static void write(Path file) {
+    private static void write(Path file, Object content) {
         try {
             Files.createDirectories(file.getParent());
             try (Writer writer = Files.newBufferedWriter(file)) {
-                GSON.toJson(instance, writer);
+                GSON.toJson(content, writer);
             }
         } catch (IOException e) {
             GTExtras.LOGGER.error("[{}] could not write {}", GTExtras.MOD_ID, file, e);

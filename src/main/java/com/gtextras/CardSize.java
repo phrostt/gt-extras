@@ -135,7 +135,7 @@ public final class CardSize {
             int lines = ExtraBadges.lineCount();
             boolean nativeCoil = info != null && info.hasCoil() && NativeLines.showsCoilText(recipe);
             if (info != null && info.hasCoil() && config.showText && !nativeCoil) {
-                lines += 2;
+                lines += 1;
             }
             if (info != null) {
                 icon = true;
@@ -150,10 +150,6 @@ public final class CardSize {
             ExtraBadges.restoreText(savedText);
         }
         ROW.put(type.registryName.toString(), icon);
-<<<<<<< HEAD
         return CoilInfo.extraHeight(maxLines, maxBadges, icon) + stageLines * 10;
-=======
-        return CoilInfo.extraHeight(maxLines, maxBadges, icon);
->>>>>>> 6905cf661a49c2f7b2be0d8945b2c0f1b49b373c
     }
 }

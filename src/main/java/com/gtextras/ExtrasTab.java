@@ -2,7 +2,6 @@ package com.gtextras;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,14 +36,8 @@ public final class ExtrasTab {
     private ExtrasTab() {}
 
     private static List<Item> items() {
-        List<Item> list = new ArrayList<>();
-        for (java.util.Map.Entry<net.minecraft.resources.ResourceKey<Item>, Item> entry
-                : ForgeRegistries.ITEMS.getEntries()) {
-            ResourceLocation id = entry.getKey().location();
-            if (GTExtras.MOD_ID.equals(id.getNamespace())) {
-                list.add(entry.getValue());
-            }
-        }
+        if (!net.minecraftforge.fml.ModList.get().isLoaded("gtceu")) return List.of();
+        List<Item> list = new ArrayList<>(com.gtextras.gt.ExtrasIds.items());
         list.sort(Comparator.comparing(item -> ForgeRegistries.ITEMS.getKey(item).getPath()));
         return list;
     }

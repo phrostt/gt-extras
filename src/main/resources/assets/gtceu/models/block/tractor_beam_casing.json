@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "gtextras:block/meteor/tractor_top",
+    "bottom": "gtextras:block/meteor/tractor_side",
+    "side": "gtextras:block/meteor/tractor_side"
+  }
+}

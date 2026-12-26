@@ -55,8 +55,7 @@ public final class ExtraBadges {
         if (info != null && info.hasCoil()) {
             String temp = Component.translatable("gtextras.text." + info.mode(),
                     String.format("%,d", info.required())).getString();
-            String name = Component.translatable("gtextras.text.coil", info.coil().name().getString()).getString();
-            coil = List.of(new TextLine(temp, NEUTRAL_COLOR, true), new TextLine(name, NEUTRAL_COLOR, true));
+            coil = List.of(new TextLine(temp, NEUTRAL_COLOR, true));
         }
         if (!coil.isEmpty()) {
             List<TextLine> merged = new ArrayList<>(coil);
@@ -88,6 +87,24 @@ public final class ExtraBadges {
             }
             g.drawString(font, text, x, layout.gridY() + TEXT_TOP + i * LINE_H, color, true);
         }
+    }
+
+    public static void drawCoil(net.minecraft.client.gui.GuiGraphics g, CoilInfo.Layout layout, CoilInfo.Result info) {
+        net.minecraft.client.gui.Font font = net.minecraft.client.Minecraft.getInstance().font;
+        int x = layout.gridX() - CoilConfig.get().textX - 3;
+        int room = (info.hasResearch() ? layout.dataX() : layout.iconX()) - 3 - x;
+        String name = info.coil().name().getString();
+        if (name.endsWith(" Coil Block")) {
+            name = name.substring(0, name.length() - 6);
+        }
+        if (font.width(name) > room && name.endsWith(" Coil")) {
+            name = name.substring(0, name.length() - 5);
+        }
+        if (font.width(name) > room) {
+            name = font.plainSubstrByWidth(name, room - font.width("..")).trim() + "..";
+        }
+        g.drawString(font, Component.translatable("gtextras.text.coil"), x, layout.iconY() + 1, NEUTRAL_COLOR, true);
+        g.drawString(font, name, x, layout.iconY() + 10, NEUTRAL_COLOR, true);
     }
 
     private static void resourceLine(List<TextLine> out, String verb, String name, long amount, boolean perTick,

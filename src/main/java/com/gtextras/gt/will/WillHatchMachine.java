@@ -91,7 +91,7 @@ public class WillHatchMachine extends TieredPartMachine implements IUIMachine {
     @Override
     protected InteractionResult onScrewdriverClick(Player player, InteractionHand hand,
                                                    net.minecraft.core.Direction gridSide, BlockHitResult hit) {
-        if (io == IO.OUT) {
+        if (io == IO.OUT && player.isShiftKeyDown()) {
             if (!isRemote()) cycleOutput(player);
             return InteractionResult.sidedSuccess(isRemote());
         }

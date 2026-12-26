@@ -39,10 +39,9 @@ final class MeteorLayout {
     static List<Component> lines(MeteorData.Meteor meteor) {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("gtextras.meteor.catalyst").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("gtextras.meteor.blood", String.format("%,d", meteor.syphon()))
+        lines.add(Component.translatable("gtextras.meteor.blood", String.format("%,d",
+                        (long) meteor.syphon() + CoilConfig.get().meteorActivationCost))
                 .withStyle(ChatFormatting.RED));
-        lines.add(Component.translatable("gtextras.meteor.activation", String.format("%,d", CoilConfig.get().meteorActivationCost))
-                .withStyle(ChatFormatting.DARK_RED));
         if (meteor.explosion() > 0) {
             lines.add(Component.translatable("gtextras.meteor.explosion", trim(meteor.explosion()))
                     .withStyle(ChatFormatting.GRAY));

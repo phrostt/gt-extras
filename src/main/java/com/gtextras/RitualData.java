@@ -3,6 +3,7 @@ package com.gtextras;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
@@ -43,6 +44,7 @@ public final class RitualData {
         } catch (ReflectiveOperationException | LinkageError e) {
             GTExtras.LOGGER.info("[{}] Blood Magic ritual manager not available, no ritual tab: {}", GTExtras.MOD_ID, e.toString());
         }
+        out.sort(Comparator.comparingInt(Ritual::activation).thenComparingInt(Ritual::refreshCost).thenComparing(Ritual::id));
         GTExtras.LOGGER.info("[{}] found {} Blood Magic rituals", GTExtras.MOD_ID, out.size());
         return out;
     }

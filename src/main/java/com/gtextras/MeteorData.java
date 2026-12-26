@@ -74,6 +74,7 @@ public final class MeteorData {
                 GTExtras.LOGGER.warn("[{}] could not read meteor recipe {}: {}", GTExtras.MOD_ID, recipe.getId(), e.toString());
             }
         }
+        out.sort(Comparator.comparingInt(Meteor::syphon).thenComparing(meteor -> meteor.id().toString()));
         GTExtras.LOGGER.info("[{}] found {} Blood Magic meteor recipes", GTExtras.MOD_ID, out.size());
         return out;
     }

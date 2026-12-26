@@ -34,7 +34,7 @@ public class ManaHatchMachine extends TieredPartMachine implements IUIMachine {
     @Override
     public ModularUI createUI(Player player) {
         HatchUI.Panel panel = HatchUI.start(container, "Mana", 0xFF46AAFF);
-        HatchUI.links(panel, container, "Link Tool or Wand of the Forest", container.io() == IO.OUT ? "Linked targets" : "Linked sources");
+        HatchUI.links(panel, container, "screwdriver or Wand of the Forest", container.io() == IO.OUT ? "Linked targets" : "Linked sources");
         return HatchUI.finish(this, player, panel);
     }
 

@@ -325,6 +325,9 @@ public class CoilJeiPlugin implements IModPlugin {
             if (info == null) {
                 return;
             }
+            if (config.showText && !nativeCoil && info.hasCoil()) {
+                ExtraBadges.drawCoil(guiGraphics, layout, info);
+            }
 
             boolean slotted = CoilInfo.isSlotted(recipe);
             if (info.hasCoil()) {

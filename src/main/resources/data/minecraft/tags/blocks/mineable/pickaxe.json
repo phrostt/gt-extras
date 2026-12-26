@@ -1,71 +1,481 @@
 {
   "replace": false,
   "values": [
-    "gtextras:mana_input_hatch_lv",
-    "gtextras:mana_input_hatch_mv",
-    "gtextras:mana_input_hatch_hv",
-    "gtextras:mana_input_hatch_ev",
-    "gtextras:mana_input_hatch_iv",
-    "gtextras:mana_input_hatch_luv",
-    "gtextras:mana_input_hatch_zpm",
-    "gtextras:mana_input_hatch_uv",
-    "gtextras:mana_output_hatch_lv",
-    "gtextras:mana_output_hatch_mv",
-    "gtextras:mana_output_hatch_hv",
-    "gtextras:mana_output_hatch_ev",
-    "gtextras:mana_output_hatch_iv",
-    "gtextras:mana_output_hatch_luv",
-    "gtextras:mana_output_hatch_zpm",
-    "gtextras:mana_output_hatch_uv",
-    "gtextras:source_input_hatch_lv",
-    "gtextras:source_input_hatch_mv",
-    "gtextras:source_input_hatch_hv",
-    "gtextras:source_input_hatch_ev",
-    "gtextras:source_input_hatch_iv",
-    "gtextras:source_input_hatch_luv",
-    "gtextras:source_input_hatch_zpm",
-    "gtextras:source_input_hatch_uv",
-    "gtextras:source_output_hatch_lv",
-    "gtextras:source_output_hatch_mv",
-    "gtextras:source_output_hatch_hv",
-    "gtextras:source_output_hatch_ev",
-    "gtextras:source_output_hatch_iv",
-    "gtextras:source_output_hatch_luv",
-    "gtextras:source_output_hatch_zpm",
-    "gtextras:source_output_hatch_uv",
-    "gtextras:blood_input_hatch_lv",
-    "gtextras:blood_input_hatch_mv",
-    "gtextras:blood_input_hatch_hv",
-    "gtextras:blood_input_hatch_ev",
-    "gtextras:blood_input_hatch_iv",
-    "gtextras:blood_input_hatch_luv",
-    "gtextras:blood_input_hatch_zpm",
-    "gtextras:blood_input_hatch_uv",
-    "gtextras:blood_output_hatch_lv",
-    "gtextras:blood_output_hatch_mv",
-    "gtextras:blood_output_hatch_hv",
-    "gtextras:blood_output_hatch_ev",
-    "gtextras:blood_output_hatch_iv",
-    "gtextras:blood_output_hatch_luv",
-    "gtextras:blood_output_hatch_zpm",
-    "gtextras:blood_output_hatch_uv",
-    "gtextras:will_input_hatch_lv",
-    "gtextras:will_input_hatch_mv",
-    "gtextras:will_input_hatch_hv",
-    "gtextras:will_input_hatch_ev",
-    "gtextras:will_input_hatch_iv",
-    "gtextras:will_input_hatch_luv",
-    "gtextras:will_input_hatch_zpm",
-    "gtextras:will_input_hatch_uv",
-    "gtextras:will_output_hatch_lv",
-    "gtextras:will_output_hatch_mv",
-    "gtextras:will_output_hatch_hv",
-    "gtextras:will_output_hatch_ev",
-    "gtextras:will_output_hatch_iv",
-    "gtextras:will_output_hatch_luv",
-    "gtextras:will_output_hatch_zpm",
-    "gtextras:will_output_hatch_uv",
-    "gtextras:rotation_interface",
-    "gtextras:sterile_cleaning_maintenance_hatch"
+    {
+      "id": "gtceu:mana_input_hatch_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_input_hatch_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_input_hatch_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_input_hatch_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_input_hatch_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_input_hatch_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_input_hatch_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_input_hatch_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_output_hatch_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_output_hatch_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_output_hatch_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_output_hatch_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_output_hatch_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_output_hatch_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_output_hatch_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:mana_output_hatch_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_input_hatch_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_input_hatch_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_input_hatch_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_input_hatch_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_input_hatch_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_input_hatch_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_input_hatch_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_input_hatch_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_output_hatch_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_output_hatch_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_output_hatch_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_output_hatch_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_output_hatch_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_output_hatch_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_output_hatch_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:source_output_hatch_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_input_hatch_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_input_hatch_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_input_hatch_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_input_hatch_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_input_hatch_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_input_hatch_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_input_hatch_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_input_hatch_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_output_hatch_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_output_hatch_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_output_hatch_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_output_hatch_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_output_hatch_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_output_hatch_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_output_hatch_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:blood_output_hatch_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_input_hatch_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_input_hatch_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_input_hatch_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_input_hatch_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_input_hatch_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_input_hatch_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_input_hatch_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_input_hatch_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_output_hatch_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_output_hatch_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_output_hatch_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_output_hatch_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_output_hatch_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_output_hatch_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_output_hatch_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:will_output_hatch_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:rotation_interface",
+      "required": false
+    },
+    {
+      "id": "gtceu:sterile_cleaning_maintenance_hatch",
+      "required": false
+    },
+    {
+      "id": "gtceu:tractor_beam_casing",
+      "required": false
+    },
+    {
+      "id": "gtceu:mining_beam_emitter",
+      "required": false
+    },
+    {
+      "id": "gtceu:meteor_platform",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_uhv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_uev",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_uiv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_uxv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_opv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_uhv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_uev",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_uiv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_uxv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_4a_opv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_lv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_mv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_hv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_ev",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_iv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_luv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_zpm",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_uv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_uhv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_uev",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_uiv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_uxv",
+      "required": false
+    },
+    {
+      "id": "gtceu:fe_dynamo_hatch_16a_opv",
+      "required": false
+    },
+    {
+      "id": "gtceu:hydraulic_casing",
+      "required": false
+    },
+    {
+      "id": "gtceu:large_bronze_blender",
+      "required": false
+    },
+    {
+      "id": "gtceu:large_bronze_hydraulic_press",
+      "required": false
+    },
+    {
+      "id": "gtceu:large_bronze_stamp_mill",
+      "required": false
+    },
+    {
+      "id": "gtceu:large_bronze_crucible",
+      "required": false
+    },
+    {
+      "id": "gtceu:large_bronze_separator",
+      "required": false
+    },
+    {
+      "id": "gtceu:large_bronze_sluice",
+      "required": false
+    },
+    {
+      "id": "gtceu:large_bronze_alembic",
+      "required": false
+    },
+    {
+      "id": "gtceu:large_bronze_drawing_bench",
+      "required": false
+    },
+    {
+      "id": "gtceu:large_bronze_rolling_mill",
+      "required": false
+    },
+    {
+      "id": "gtceu:large_bronze_turning_mill",
+      "required": false
+    }
   ]
 }

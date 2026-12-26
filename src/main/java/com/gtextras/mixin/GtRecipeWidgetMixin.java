@@ -1,10 +1,16 @@
 package com.gtextras.mixin;
 
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.ingredient.EnergyStack;
+import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.List;
 
 @Mixin(targets = "com.gregtechceu.gtceu.integration.xei.widgets.GTRecipeWidget", remap = false)
 public class GtRecipeWidgetMixin {
@@ -16,11 +22,14 @@ public class GtRecipeWidgetMixin {
 
     @Inject(method = "initializeRecipeTextWidget", at = @At("TAIL"), remap = false, require = 0)
     private void gtextras$placeRow(CallbackInfo ci) {
-<<<<<<< HEAD
         com.gtextras.StageDisplay.add(this);
-=======
->>>>>>> 6905cf661a49c2f7b2be0d8945b2c0f1b49b373c
         com.gtextras.RecipeRow.apply(this);
+    }
+
+    @Inject(method = "getRecipeParaText", at = @At("RETURN"), remap = false, require = 0)
+    private static void gtextras$stageTotals(GTRecipe recipe, int duration, EnergyStack.WithIO eu,
+                                             CallbackInfoReturnable<List<Component>> cir) {
+        com.gtextras.StageDisplay.addTotals(recipe, duration, eu.getTotalEU(), cir.getReturnValue());
     }
 
     @Inject(method = "setRecipeOC", at = @At("TAIL"), remap = false, require = 0)

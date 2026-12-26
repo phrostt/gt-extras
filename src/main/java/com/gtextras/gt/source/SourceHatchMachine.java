@@ -34,7 +34,7 @@ public class SourceHatchMachine extends TieredPartMachine implements IUIMachine 
     @Override
     public ModularUI createUI(Player player) {
         HatchUI.Panel panel = HatchUI.start(container, "Source", 0xFFFF28BE);
-        HatchUI.links(panel, container, "Link Tool or Dominion Wand", container.io() == IO.OUT ? "Linked targets" : "Linked sources");
+        HatchUI.links(panel, container, "screwdriver or Dominion Wand", container.io() == IO.OUT ? "Linked targets" : "Linked sources");
         return HatchUI.finish(this, player, panel);
     }
 

@@ -1,0 +1,34 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "elementalcraft"
+        }
+      ],
+      "advancement": {
+        "parent": "elementalcraft:main/root",
+        "criteria": {
+          "has_crystallizer": {
+            "conditions": {
+              "items": [
+                {
+                  "items": [
+                    "elementalcraft:crystallizer"
+                  ]
+                }
+              ]
+            },
+            "trigger": "minecraft:inventory_changed"
+          }
+        },
+        "requirements": [
+          [
+            "has_crystallizer"
+          ]
+        ]
+      }
+    }
+  ]
+}

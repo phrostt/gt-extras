@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gtextras.gt.stage.StageData;
 import com.gtextras.gt.stage.StageRuntime;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.network.chat.Component;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -15,7 +16,50 @@ public final class StageDisplay {
     }
 
     public static int linesFor(GTRecipe recipe) {
-        return recipe != null && StageData.has(recipe.data) ? StageData.list(recipe.data).size() : 0;
+        if (recipe == null || !StageData.has(recipe.data)) {
+            return 0;
+        }
+        ListTag stages = StageData.list(recipe.data);
+        return StageRuntime.lines(stages).size() + (showsTotal(recipe, stages) ? 1 : 0);
+    }
+
+    private static boolean showsTotal(GTRecipe recipe, ListTag stages) {
+        return !recipe.data.getBoolean("hide_duration") && StageRuntime.averageTries(stages) > 1.0;
+    }
+
+    public static void addTotals(GTRecipe recipe, int duration, long eu, List<Component> texts) {
+        if (recipe == null || texts.isEmpty() || !StageData.has(recipe.data)) {
+            return;
+        }
+        ListTag stages = StageData.list(recipe.data);
+        if (!showsTotal(recipe, stages)) {
+            return;
+        }
+        double tries = StageRuntime.averageTries(stages);
+        boolean exact = true;
+        for (int i = 0; i < stages.size(); i++) {
+            exact &= stages.getCompound(i).getDouble("chance") >= 100;
+        }
+        String about = exact ? "" : "~";
+        double seconds = duration * tries / 20.0;
+        texts.set(0, Component.translatable("gtextras.text.try_time", one(duration / 20.0)));
+        texts.add(1, seconds < 100
+                ? Component.translatable("gtextras.text.full_secs", about + one(seconds), one(tries))
+                : Component.translatable("gtextras.text.full_mins", about + one(seconds / 60), one(tries)));
+        if (eu > 0 && texts.size() > 2) {
+            texts.set(2, Component.translatable("gtceu.recipe.total",
+                    about + String.format("%,d", Math.round((double) eu * duration * tries))));
+        }
+    }
+
+    private static String one(double value) {
+        double rounded = Math.round(value * 10) / 10.0;
+        return rounded == Math.rint(rounded) ? String.format("%,d", (long) rounded) : String.format("%,.1f", rounded);
+    }
+
+    public static int shift(Object recipe) {
+        int lines = recipe instanceof GTRecipe gt ? linesFor(gt) : 0;
+        return lines > 0 ? (lines - 1) * 10 : 0;
     }
 
     public static void add(Object widget) {
@@ -57,9 +101,9 @@ public final class StageDisplay {
             }
             addWidget.setAccessible(true);
             int y = best + 10;
-            for (int i = 0; i < stages.size(); i++) {
+            for (String line : StageRuntime.lines(stages)) {
                 Object w = label.getConstructor(int.class, int.class, String.class)
-                        .newInstance(textX, y, StageRuntime.line(stages.getCompound(i), i));
+                        .newInstance(textX, y, line);
                 addWidget.invoke(group, w);
                 y += 10;
             }

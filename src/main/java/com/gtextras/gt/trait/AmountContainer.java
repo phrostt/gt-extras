@@ -325,6 +325,7 @@ public abstract class AmountContainer extends NotifiableRecipeHandlerTrait<Integ
             return;
         }
         sync();
+        refillFromFluidHatches();
         if (!passive && !demanded()) return;
         long cost = costResource == null ? 0 : HatchConfig.cost(costResource, costTier);
         if (cost <= 0) {
@@ -368,12 +369,9 @@ public abstract class AmountContainer extends NotifiableRecipeHandlerTrait<Integ
         return result;
     }
 
-    private long drawFromFluidHatches(long wanted, boolean simulate) {
-        var controller = formedController();
-        if (controller == null) return 0;
-        List<ExtrasFluids.Entry> entries = fluidList();
-        if (entries.isEmpty()) return 0;
-        List<com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank> tanks = new ArrayList<>();
+    private java.util.List<com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank> fluidInputTanks(
+            com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController controller) {
+        java.util.List<com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank> tanks = new ArrayList<>();
         for (var part : controller.getParts()) {
             if (!(part instanceof MetaMachine meta)) continue;
             for (var trait : meta.getTraits()) {
@@ -383,6 +381,30 @@ public abstract class AmountContainer extends NotifiableRecipeHandlerTrait<Integ
                 }
             }
         }
+        if (controller instanceof com.gregtechceu.gtceu.api.capability.recipe.IRecipeCapabilityHolder holder) {
+            var lists = holder.getCapabilitiesProxy().get(IO.IN);
+            if (lists != null) {
+                for (var list : lists) {
+                    var handlers = list.getCapability(com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability.CAP);
+                    if (handlers == null) continue;
+                    for (var handler : handlers) {
+                        if (handler instanceof com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank tank
+                                && tank.getHandlerIO() == IO.IN && !tanks.contains(tank)) {
+                            tanks.add(tank);
+                        }
+                    }
+                }
+            }
+        }
+        return tanks;
+    }
+
+    private long drawFromFluidHatches(long wanted, boolean simulate) {
+        var controller = formedController();
+        if (controller == null) return 0;
+        List<ExtrasFluids.Entry> entries = fluidList();
+        if (entries.isEmpty()) return 0;
+        var tanks = fluidInputTanks(controller);
         if (tanks.isEmpty()) return 0;
         long got = 0;
         for (ExtrasFluids.Entry entry : entries) {
@@ -403,6 +425,48 @@ public abstract class AmountContainer extends NotifiableRecipeHandlerTrait<Integ
         }
         return Math.min(got, wanted);
     }
+
+    private long pendingNeed() {
+        var controller = formedController();
+        if (!(controller instanceof com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine logicMachine)) return 0;
+        var logic = logicMachine.getRecipeLogic();
+        if (logic.isWorking()) return 0;
+        java.util.Set<com.gregtechceu.gtceu.api.recipe.GTRecipe> recipes = new java.util.LinkedHashSet<>();
+        if (logic.lastFailedMatches != null) recipes.addAll(new ArrayList<>(logic.lastFailedMatches));
+        recipes.addAll(new ArrayList<>(logic.getFailureReasonMap().keySet()));
+        if (logic.getLastRecipe() != null) recipes.add(logic.getLastRecipe());
+        long need = 0;
+        for (var recipe : recipes) {
+            if (recipe == null) continue;
+            var contents = recipe.getInputContents(capability);
+            if (contents == null) continue;
+            long sum = 0;
+            for (var content : contents) {
+                if (content.getContent() instanceof Integer value) sum += value;
+            }
+            need = Math.max(need, sum);
+        }
+        return need;
+    }
+
+    private void refillFromFluidHatches() {
+        if (handlerIO != IO.IN) return;
+        long need = Math.min(pendingNeed(), capacity);
+        if (need <= stored) return;
+        long want = need - stored;
+        long got = drawFromFluidHatches(want, false);
+        if (got > 0) setStored((int) Math.min(capacity, stored + got));
+        long now = machine.getLevel() == null ? 0 : machine.getLevel().getGameTime();
+        if (now - lastRefillLog > 100) {
+            lastRefillLog = now;
+            var controller = formedController();
+            com.gtextras.GTExtras.LOGGER.info("[{}] {} hatch refill: needed {} more, drew {} from {} fluid input tank(s), {} listed fluid(s)",
+                    com.gtextras.GTExtras.MOD_ID, nbtKey, want, got,
+                    controller == null ? 0 : fluidInputTanks(controller).size(), fluidList().size());
+        }
+    }
+
+    private long lastRefillLog;
 
     private void reportShortfall(GTRecipe recipe, IO io, long wanted, long available) {
         if (!(machine instanceof com.gregtechceu.gtceu.api.machine.multiblock.part.MultiblockPartMachine part)) return;
